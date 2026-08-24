@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Successful</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container {
+            background: white;
+            width: 350px;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .success-icon {
+            width: 70px;
+            height: 70px;
+            background-color: #4CAF50;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 40px;
+            margin: 0 auto 20px auto;
+        }
+        h2 {
+            color: #333;
+            margin-bottom: 5px;
+        }
+        .amount {
+            font-size: 28px;
+            font-weight: bold;
+            color: #111;
+            margin: 15px 0;
+        }
+        .details {
+            text-align: left;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #555;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+        .details p {
+            margin: 8px 0;
+            display: flex;
+            justify-content: space-between;
+        }
+        .btn {
+            margin-top: 25px;
+            width: 100%;
+            padding: 12px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="form-container">
+        <h2>Prank Setup</h2>
+        <p style="color: #666; font-size: 14px;">Enter details for the fake receipt</p>
+        <form id="prankForm" style="margin-top: 20px; text-align: left;">
+            <label style="font-size: 13px; color: #555;">Receiver Name:</label>
+            <input type="text" id="receiver" value="Rahul Sharma" required style="width: 100%; padding: 8px; margin: 5px 0 15px 0; box-sizing: border-box;">
+            
+            <label style="font-size: 13px; color: #555;">Amount (₹):</label>
+            <input type="number" id="payAmount" value="50000" required style="width: 100%; padding: 8px; margin: 5px 0 15px 0; box-sizing: border-box;">
+            
+            <button type="submit" class="btn">Generate Receipt</button>
+        </form>
+    </div>
+
+    <div class="container" id="receipt-container" style="display: none;">
+        <div class="success-icon">✓</div>
+        <h2>Payment Successful</h2>
+        <div class="amount" id="displayAmount">₹0</div>
+        <p style="color: #777; font-size: 13px;">Paid to <span id="displayName" style="font-weight: bold; color: #333;"></span></p>
+        
+        <div class="details">
+            <p><span>Ref No:</span> <span id="refId"></span></p>
+            <p><span>Time:</span> <span id="currentTime"></span></p>
+            <p><span>Status:</span> <span style="color: #4CAF50; font-weight: bold;">Success</span></p>
+        </div>
+        
+        <button class="btn" onclick="location.reload()">Create Another</button>
+    </div>
+
+    <script>
+        const form = document.getElementById('prankForm');
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('receiver').value;
+            const amount = document.getElementById('payAmount').value;
+            
+            // Format amount with commas
+            const formattedAmount = Number(amount).toLocaleString('en-IN');
+            
+            document.getElementById('displayName').innerText = name;
+            document.getElementById('displayAmount').innerText = '₹' + formattedAmount;
+            document.getElementById('refId').innerText = 'T' + Math.floor(Math.random() * 1000000000000);
+            
+            // Current Time
+            const now = new Date();
+            document.getElementById('currentTime').innerText = now.toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
+            
+            // Switch views
+            document.getElementById('form-container').style.display = 'none';
+            document.getElementById('receipt-container').style.display = 'block';
+        });
+    </script>
+
+</body>
+</html>
